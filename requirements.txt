@@ -1,3 +1,7 @@
 # Miner solver dependencies.
-# Core deps for the baseline solver (Uniswap V3 pool discovery, RPC quoting).
-web3>=6.15.0
+#
+# Screening builds with `docker build --network=none` — pip cannot reach PyPI.
+# web3 and EVM deps must come from the solver-base image (use v2+ with web3
+# baked in). Add only packages you vendor as wheels under ./wheels/.
+#
+# (Leave empty for the standard baseline — see Dockerfile FROM line.)
